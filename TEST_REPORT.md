@@ -2,7 +2,7 @@
 
 **日期：** 2026-12-17  
 **版本：** 1.0.0  
-**范围：** 本报告只记录在当前工作区实际执行过的检查。测试全部通过后才写入结论。
+**范围：** 本报告只记录在当前开发环境实际执行过的检查。测试全部通过后才写入结论。
 
 ---
 
@@ -32,14 +32,21 @@ esbuild 清理临时文件 Access Denied；`scripts/run.mjs` 为 dev/build/previ
 
 ```text
 npm install                                 成功
+npm ci --dry-run                            锁文件与 package.json 一致
 npm test                                    10 个测试文件，82 项测试全部通过
 npm run build                               tsc --noEmit 通过；Vite 生产构建成功
 npm run preview                             启动于 http://127.0.0.1:4173
+npm run dev                                 启动于 http://127.0.0.1:5173
 ```
 
 生产构建浏览器冒烟测试：打开 `http://127.0.0.1:4173/`，页面标题正确，
 12 个预设可加载，浏览器控制台无错误，无失败的网络请求。开发服务器运行于
 `http://127.0.0.1:5173/`。
+
+GitHub Pages 部署准备：`.github/workflows/tests-and-pages.yml` 会在 `npm ci` 后运行
+测试与生产构建，并在 Pages 开启后部署 `dist/`。将最终构建挂载在
+`/WaveLab-for-Physics-Education/` 子路径下模拟后，页面、脚本、样式、字体和画布均正常
+加载，控制台和网络请求无错误，验证了 `base: './'` 的相对资源路径设置。
 
 ---
 

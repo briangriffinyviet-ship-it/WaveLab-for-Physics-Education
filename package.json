@@ -4,6 +4,16 @@
   "version": "1.0.0",
   "type": "module",
   "description": "WaveLab — an interactive wave and oscillation laboratory",
+  "license": "MIT",
+  "author": "WaveLab contributors",
+  "homepage": "https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education.git"
+  },
+  "bugs": {
+    "url": "https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education/issues"
+  },
   "engines": {
     "node": ">=20.19.0"
   },

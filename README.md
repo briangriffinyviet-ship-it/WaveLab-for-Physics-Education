@@ -1,13 +1,13 @@
 # WaveLab — Interactive Wave & Oscillation Laboratory
 
+[![Tests, build and Pages](https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education/actions/workflows/tests-and-pages.yml/badge.svg?branch=main)](https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education/actions/workflows/tests-and-pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **面向大学物理学习、教学演示与物理现象探索的本地交互式波动/振动实验软件。**
 
 WaveLab 用真实数学物理模型驱动界面：每一列波、每一个点源、每一道狭缝都参与数值计算，
 屏幕上的变化来自参数变化，而不是预制动画或纹理。六个模块共享同一套全局时钟、参数约束系统、
 公式排版和可视化风格，离线运行，不依赖任何远程服务。
-
-> **工作区说明**：本工程位于工作区的 `wavelab/` 目录。工作区根目录原有的是另一个
-> Python/PySide6 项目（GitHub Atlas），与本项目无关，未做修改，也未作为本项目的运行依赖。
 
 | | |
 |---|---|
@@ -42,11 +42,14 @@ WaveLab 用真实数学物理模型驱动界面：每一列波、每一个点源
 ### 开发运行
 
 ```bash
-cd wavelab
+git clone https://github.com/briangriffinyviet-ship-it/WaveLab-for-Physics-Education.git
+cd WaveLab-for-Physics-Education
 npm install
 npm run dev
 # http://127.0.0.1:5173/
 ```
+
+如果已经下载或克隆了仓库，直接在项目根目录执行 `npm install` 和 `npm run dev` 即可。
 
 ### 生产构建与预览
 
@@ -60,6 +63,16 @@ npm run preview    # http://127.0.0.1:4173/
 ```bash
 npm test
 ```
+
+### GitHub Pages 自动部署
+
+仓库包含 `.github/workflows/tests-and-pages.yml`：每次推送到 `main` 都会运行测试、
+类型检查和生产构建；当 GitHub Pages 已启用时，会自动把 `dist/` 部署到
+`https://briangriffinyviet-ship-it.github.io/WaveLab-for-Physics-Education/`。
+
+首次使用时，只需在仓库的 **Settings → Pages → Build and deployment → Source**
+选择 **GitHub Actions**，然后在 Actions 页面重新运行工作流即可发布。构建产物使用
+相对资源路径，部署在仓库子路径下不会出现静态资源 404。
 
 `.npmrc` 设置了 `legacy-peer-deps=true`，避免 npm 对可选浏览器 peer 的解析差异。
 `scripts/run.mjs` 会为 Vite/esbuild 建立项目内 `.tmp/` 临时目录，避免某些 Windows
@@ -444,7 +457,7 @@ src/modules/   六个实验模块的中心画布、左栏与右栏
   不是设计稿或合成图。
 
 浏览器验收脚本在本机以 Playwright 运行，未作为强制依赖打包；`npm test` 是仓库内
-可重复执行的自动化测试命令。详细环境、工作区临时目录与 npm 配置说明见测试报告。
+可重复执行的自动化测试命令。详细环境、本地临时目录与 npm 配置说明见测试报告。
 
 ---
 
@@ -481,3 +494,10 @@ src/modules/   六个实验模块的中心画布、左栏与右栏
 - KaTeX 的公式字体随 npm 包自托管，构建后在本地加载，不请求 CDN。
 - 界面字体回退到系统中的 Segoe UI、Cascadia Mono 等；未引入外部网络字体或图片素材。
 - 全项目没有用于替代物理模拟的预制图、视频或伪造演示。
+
+---
+
+## 8. 许可证
+
+本项目的源代码与原创文档采用 [MIT License](LICENSE) 发布。
+React、Vite、Zustand、KaTeX、TypeScript、Vitest 等第三方依赖遵循各自许可证。
