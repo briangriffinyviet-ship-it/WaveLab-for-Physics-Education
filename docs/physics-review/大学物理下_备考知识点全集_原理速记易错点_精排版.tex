@@ -1,0 +1,1005 @@
+% !TeX program = xelatex
+% 编译方式：XeLaTeX，连续编译两次以生成目录、页码与 PDF 书签。
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+
+\usepackage[a4paper,top=2.55cm,bottom=2.45cm,left=2.35cm,right=2.35cm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+
+\hypersetup{
+  pdftitle={大学物理（下）备考知识点全集},
+  pdfsubject={大学物理（下）原理、公式、速记与易错辨析},
+  pdfkeywords={大学物理, 热力学, 气体动理论, 振动, 波动, 光学, 量子物理, 备考}
+}
+
+% ---------- 版式 ----------
+\linespread{1.32}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\arrayrulewidth}{0.4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\renewcommand{\thesection}{第\arabic{section}章}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目\quad 录}
+
+\ctexset{
+  section/format={\Large\heiti},
+  section/aftername={\quad},
+  section/beforeskip={1.6ex plus .2ex},
+  section/afterskip={0.9ex plus .2ex},
+  subsection/format={\large\heiti},
+  subsection/aftername={\quad},
+  subsection/beforeskip={1.2ex plus .2ex},
+  subsection/afterskip={0.55ex plus .1ex}
+}
+
+% 章标题后加一条细黑线
+\newcommand{\chap}[1]{%
+  \section{#1}%
+  \nopagebreak
+  \vspace{-0.45\baselineskip}%
+  \noindent\rule{\linewidth}{0.6pt}\par
+  \vspace{0.15\baselineskip}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\heiti 大学物理（下）｜备考知识点全集}
+\fancyhead[R]{\small\heiti 原理 · 公式 · 速记 · 易错辨析}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+% ---------- 标识 ----------
+% 左侧竖线：速记 / 辨析 / 约定
+\newtcolorbox{notebox}[2][]{%
+  enhanced,
+  breakable,
+  colback=white,
+  frame hidden,
+  borderline west={0.8pt}{0pt}{black},
+  arc=0pt,
+  left=3mm,right=2mm,top=1.6mm,bottom=1.6mm,
+  boxsep=0pt,
+  before upper={\textbf{#2}\quad},
+  #1
+}
+
+% 黑色细框：易错点
+\newtcolorbox{errorbox}[2][]{%
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=black,
+  boxrule=0.5pt,
+  arc=0pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  title={#2},
+  fonttitle=\heiti,
+  coltitle=black,
+  colbacktitle=white,
+  titlerule=0pt,
+  #1
+}
+
+% ---------- 记号 ----------
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\vp}{v_{\mathrm p}}
+\newcommand{\vavg}{\bar v}
+\newcommand{\vrms}{v_{\mathrm{rms}}}
+\newcommand{\etr}{\varepsilon_{\mathrm{tr}}}
+\newcommand{\Cvm}{C_{V,\mathrm m}}
+\newcommand{\Cpm}{C_{p,\mathrm m}}
+\newcommand{\Lopt}{L_{\mathrm{opt}}}
+\newcommand{\Mmic}{M_{\mathrm{mic}}}
+\newcommand{\Mtel}{M_{\mathrm{tel}}}
+
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{6pt}%
+    \setlength\@tempdima{4.0em}%
+    \begingroup
+      \parindent\z@ \rightskip\@pnumwidth
+      \parfillskip-\@pnumwidth
+      \leavevmode \small\heiti
+      \advance\leftskip\@tempdima
+      \hskip-\leftskip
+      #1\nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi
+}
+\makeatother
+
+\title{大学物理（下）备考知识点全集}
+\author{}
+\date{}
+
+\begin{document}
+
+% ================= 封面 =================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.3cm}
+
+{\Huge\heiti 大学物理（下）}\par
+\vspace{0.4cm}
+{\LARGE\heiti 备考知识点全集}\par
+
+\vspace{1.1cm}
+\rule{8cm}{0.6pt}\par
+\vspace{0.75cm}
+
+{\large 原理\quad·\quad 公式\quad·\quad 速记\quad·\quad 易错辨析}\par
+
+\vspace{2.2cm}
+{\normalsize
+热力学基础\quad·\quad 气体动理论\quad·\quad 振动学\quad·\quad 波动学\\[0.35cm]
+几何光学与波动光学\quad·\quad 量子物理
+}\par
+
+\vfill
+{\small 第 9--14 章}\par
+\vspace{0.35cm}
+{\small 依据课程课件与讨论内容整理}\par
+\vspace{0.3cm}
+{\small 2026 年 12 月}
+\vspace*{1.5cm}
+\end{titlepage}
+
+% ================= 目录 =================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\thispagestyle{plain}
+
+{\footnotesize\linespread{1.08}\selectfont
+\tableofcontents
+}
+
+\clearpage
+
+% ================= 使用说明 =================
+\thispagestyle{plain}
+\section*{使用说明}
+
+本册按课程课件组织，覆盖第 9--14 章的主要教学内容，并重点梳理折射率本质、几何光学符号、显微镜与望远镜、等倾与等厚干涉、衍射与干涉、单缝—光栅联合效应、缺级及谱线计数等高频疑难。
+
+\begin{notebox}{统一解题顺序}
+确定研究对象与模型 \(\to\) 画图并规定方向 \(\to\) 写基本定律 \(\to\) 加入几何/边界条件 \(\to\) 求解 \(\to\) 检查量纲、极限和物理意义。
+\end{notebox}
+
+\begin{notebox}{约定提醒}
+热学功的正负、几何光学物距像距符号等，教材可能采用不同约定。本册明确给出约定；考试时必须与老师课件保持一致，不能把两套约定混用。
+\end{notebox}
+
+\subsection*{标识约定}
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt,label={\textbullet}]
+  \item \textbf{粗体}：关键结论、易混条件与重要判断。
+  \item 加框公式：建议直接背记的核心公式，例如 \(\boxed{\Delta U=Q-W}\)。
+  \item 左侧竖线：速记、辨析或约定。
+  \item 黑色细框：易错辨析或本章易错点。
+\end{itemize}
+
+\subsection*{全课程框架}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}p{1.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{章节} & \textbf{主要内容} \\
+\midrule
+第 9 章 & 热力学基础：状态与过程；第一定律；自由度与热容；四类基本过程；多方过程；第二定律与熵。\\
+第 10 章 & 气体动理论：微观模型；麦克斯韦速率分布；三种统计速率；压强与温度的微观本质；能量均分；重力场分布与输运现象。\\
+第 11 章 & 振动学基础：简谐运动；位移、速度、加速度；初始条件；常见系统与能量；振动合成、拍与李萨如图；阻尼、受迫振动与共振。\\
+第 12 章 & 波动学基础：波函数；波速与波动方程；波的能量；干涉与驻波。\\
+第 13 章 & 光学：几何光学；球面折射、反射与薄透镜；显微镜与望远镜；干涉；薄膜干涉；单缝衍射；光栅衍射与缺级；圆孔衍射；偏振与双折射。\\
+第 14 章 & 量子物理：黑体辐射；光电效应；康普顿效应；氢原子光谱与玻尔理论；德布罗意波与不确定关系。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{符号约定}
+\begin{itemize}[leftmargin=2.2em,itemsep=0.5pt,topsep=2pt,label={\textbullet}]
+  \item \(\nu\)：物质的量；\(n=N/V\)：分子数密度；\(N_A\)：阿伏伽德罗常量；\(k_B\)：玻尔兹曼常量；\(R=N_Ak_B\)。
+  \item 温度一律用热力学温度 \(T\)，单位 \(\mathrm{K}\)；\(\Delta T\) 的数值与摄氏温差相同。
+  \item 功 \(W\)：系统对外做功为正；热量 \(Q\)：系统吸热为正。
+\end{itemize}
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\setcounter{page}{1}
+\setcounter{section}{8}
+
+% ================= 第 9 章 =================
+\chap{热力学基础}
+
+\subsection{系统、状态与过程}
+
+热力学系统是所研究的宏观物体；外界是系统以外与之相互作用的环境。孤立系统不交换物质和能量；封闭系统不交换物质，但可交换能量。状态参量常用 \(p,V,T\)。
+
+平衡态：宏观性质不随时间变化，内部无未平衡的宏观流动。准静态过程：过程足够缓慢，使每个中间态近似平衡态。\textbf{准静态不必然可逆}；摩擦、有限温差传热仍会导致不可逆。
+
+热力学第零定律：若 \(A,B\) 分别与 \(C\) 热平衡，则 \(A\) 与 \(B\) 彼此热平衡。这使温度成为可测量、可比较的状态参量。热力学温度 \(T\) 与摄氏温度 \(t\) 的关系为
+\[
+T=t+273.15.
+\]
+温度必须使用热力学温标；\(\Delta T\) 的数值与摄氏温差相同。
+
+\subsection{理想气体状态方程}
+
+理想气体状态方程为
+\[
+\boxed{pV=\nu RT=Nk_BT},\qquad R=N_Ak_B,
+\]
+等价地，
+\[
+p=nk_BT,\qquad n=\frac NV.
+\]
+其中 \(\nu\) 为物质的量，\(N\) 为分子总数，\(n=N/V\) 为数密度。
+
+理想气体模型忽略分子自身尺寸和分子间作用势能；状态方程是状态关系，不是过程方程。过程还需等温、等压、绝热等额外约束。
+
+\subsection{热力学第一定律}
+
+\begin{notebox}{约定}
+本册功的约定：\(W>0\) 表示系统对外做功；\(Q>0\) 表示系统吸热。
+\end{notebox}
+
+内能 \(U\) 是状态量，只由初末状态决定；热量 \(Q\) 和功 \(W\) 是过程量，取决于实际路径。热不是系统储存的物质，而是能量传递方式。
+
+准静态机械过程可取 \(p_{\mathrm{ext}}\approx p_{\mathrm{sys}}\)，系统对外做功为
+\[
+W=\int_{V_1}^{V_2}p_{\mathrm{ext}}\,\dd V.
+\]
+\(p\)-\(V\) 图曲线下的有向面积就是系统对外做功。膨胀通常 \(W>0\)，压缩通常 \(W<0\)。
+
+热力学第一定律为
+\[
+\boxed{\Delta U=Q-W}.
+\]
+使用前必须先声明功的正负约定。
+
+\subsection{自由度、内能与热容}
+
+\(i\) 为有效自由度数。经典刚性模型下：单原子 \(i=3\)；双原子常温近似 \(i=5\)；非线性多原子常温近似 \(i=6\)。每个二次型自由度平均能量为 \(k_BT/2\)，平动平均动能为 \(3k_BT/2\)。
+
+理想气体内能与摩尔热容为
+\[
+U=\frac i2\nu RT,\qquad \Delta U=\frac i2\nu R\Delta T,
+\]
+\[
+\Cvm=\frac i2R,\qquad
+\Cpm=\Cvm+R=\frac{i+2}{2}R,\qquad
+\gamma=\frac{\Cpm}{\Cvm}=\frac{i+2}{i}.
+\]
+此处 \(\Cvm,\Cpm\) 分别表示定容、定压摩尔热容。
+
+\subsection{四类基本过程}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+\textbf{过程} & \textbf{约束} & \textbf{系统对外做功 \(W\)} & \textbf{内能变化 \(\Delta U\)} & \textbf{热量 \(Q\)} \\
+\midrule
+等容 & \(V\) 恒定 & \(0\) & \(\nu\Cvm\Delta T\) & \(\Delta U\) \\
+等压 & \(p\) 恒定 & \(p\Delta V=\nu R\Delta T\) & \(\nu\Cvm\Delta T\) & \(\nu\Cpm\Delta T\) \\
+等温（理想气体） & \(T\) 恒定 & \(\nu RT\ln(V_2/V_1)\) & \(0\) & \(W\) \\
+可逆绝热 & \(Q=0\) & \(-\Delta U=\dfrac{p_1V_1-p_2V_2}{\gamma-1}\) & \(\nu\Cvm\Delta T\) & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+可逆绝热过程还满足
+\[
+pV^\gamma=C,\qquad TV^{\gamma-1}=C,\qquad T^\gamma p^{1-\gamma}=C.
+\]
+
+绝热只表示 \(Q=0\)，不表示温度或内能不变。只有可逆准静态绝热过程才可直接使用绝热方程。理想气体绝热自由膨胀时 \(Q=W=0\)，故 \(\Delta U=0\)、\(\Delta T=0\)；它不是可逆绝热过程。
+
+\subsection{多方过程}
+
+多方过程满足
+\[
+pV^q=C.
+\]
+这里 \(q\) 为多方指数。特殊情形为
+\[
+q=0\ \text{等压},\qquad
+q=1\ \text{等温},\qquad
+q=\gamma\ \text{可逆绝热},\qquad
+q\to\infty\ \text{等容极限}.
+\]
+当 \(q\neq1\) 时，
+\[
+W=\frac{p_1V_1-p_2V_2}{q-1};
+\]
+当 \(q\to1\) 时退化为等温过程 \(W=\nu RT\ln(V_2/V_1)\)。
+
+\subsection{第二定律与熵}
+
+熵是状态函数。不可逆过程的熵变可沿连接相同初末态的任意可逆路径计算；不能把实际不可逆路径的热量直接代入 \(\delta Q/T\)。孤立系统可逆过程熵不变，不可逆过程熵增加。\(\Omega\) 是宏观态对应的微观态数。
+
+\[
+\dd S=\frac{\delta Q_{\mathrm{rev}}}{T},\qquad
+\Delta S=\int_1^2\frac{\delta Q_{\mathrm{rev}}}{T},
+\]
+\[
+\Delta S_{\mathrm{iso}}\ge0,\qquad
+\Delta S=\nu\Cvm\ln\frac{T_2}{T_1}+\nu R\ln\frac{V_2}{V_1},
+\]
+\[
+S=k_B\ln\Omega.
+\]
+
+\begin{errorbox}{本章易错点}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item 温度代入气体状态方程、熵公式、速率公式时必须用 \(\mathrm{K}\)。
+  \item \(Q\)、\(W\) 是过程量；\(U\)、\(S\)、\(p\)、\(V\)、\(T\) 是状态量。
+  \item 等温、等压、等容、绝热是过程约束，不等于可逆性。
+  \item 绝热不等于等温；绝热自由膨胀不能套可逆绝热方程。
+  \item 先声明功的正负约定，再使用第一定律。
+  \item 不可逆过程算熵变，应构造连接同样初末态的可逆路径。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 第 10 章 =================
+\chap{气体动理论}
+
+\subsection{微观模型与统计规律}
+
+宏观压强、温度是大量分子运动的统计平均表现，不是单个分子的属性。理想气体模型：分子线度远小于平均间距；除碰撞外分子间作用可忽略；碰撞视为弹性碰撞。平衡态下分子位置均匀、速度方向各向同性。
+
+\subsection{麦克斯韦速率分布}
+
+\(f(v)\) 是速率概率密度，不是某一速率的概率。曲线下的面积才是相应速率区间内分子数占比。区间概率与归一化条件为
+\[
+P(v_1\le v\le v_2)=\int_{v_1}^{v_2}f(v)\,\dd v,\qquad
+\int_0^\infty f(v)\,\dd v=1.
+\]
+麦克斯韦速率分布为
+\[
+\boxed{f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2e^{-mv^2/(2k_BT)}},
+\]
+其中 \(m\) 为单个分子的质量。
+
+升高温度，分布变宽、峰值向高速移动；同温下质量越小，典型速率越大。
+
+\subsection{三种统计速率}
+
+三种统计速率为
+\[
+\boxed{\vp=\sqrt{\frac{2RT}{M}},\qquad
+\vavg=\sqrt{\frac{8RT}{\pi M}},\qquad
+\vrms=\sqrt{\frac{3RT}{M}}},
+\]
+且
+\[
+\vp<\vavg<\vrms.
+\]
+\(M\) 为摩尔质量。最概然速率对应分布峰值；平均速率是速率算术平均；方均根速率与平均平动动能直接相关。
+
+\subsection{压强与温度的微观本质}
+
+\(n=N/V\) 是分子数密度。压强来自大量分子碰壁产生的平均动量通量；温度衡量分子平均平动动能。有
+\[
+p=\frac13nm\overline{v^2}=\frac23n\etr,\qquad
+pV=Nk_BT,\qquad
+\etr=\frac32k_BT.
+\]
+
+\subsection{能量均分与理想气体内能}
+
+\[
+\bar\epsilon=\frac i2k_BT,\qquad
+U=\frac i2\nu RT.
+\]
+同温度下不同气体分子的平均平动动能相同，但平均速率不同；同温、同物质的量的不同气体，内能还取决于有效自由度。
+
+\subsection{重力场分布与输运现象}
+
+重力场中，等温大气的数密度与压强随高度满足
+\[
+n(z)=n_0e^{-mgz/(k_BT)},\qquad
+p(z)=p_0e^{-Mgz/(RT)}.
+\]
+
+常见输运现象如下表所示。负号表示通量沿相应物理量减小的方向。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{现象} & \textbf{迁移量} & \textbf{定律形式} & \textbf{微观本质} \\
+\midrule
+黏滞 & 动量 & \(\tau=\eta\,\dfrac{\dd u}{\dd z}\) & 定向动量迁移 \\
+热传导 & 能量 & \(q=-\kappa\,\dfrac{\dd T}{\dd z}\) & 定向能量迁移 \\
+扩散 & 质量/粒子数 & \(J=-D\,\dfrac{\dd n}{\dd z}\) & 定向质量迁移 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{errorbox}{本章易错点}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item 概率密度不是概率；区间概率必须积分。
+  \item 三种统计速率不能混用，且 \(\vp<\vavg<\vrms\)。
+  \item 温度是大量分子平均平动动能的量度，不是单个分子的速度。
+  \item 同温不意味着不同气体平均速率相同；分子质量越小，典型速率越大。
+  \item 压强公式是大量分子的统计结果，不适用于单个分子。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 第 11 章 =================
+\chap{振动学基础}
+
+\subsection{简谐运动的本质}
+
+简谐运动的动力学判据：回复加速度与位移成正比、方向相反。回复力不必是弹簧力，只要合力满足线性回复关系即可。
+\[
+F=-kx,\qquad a=-\omega^2x,\qquad \ddot x+\omega^2x=0.
+\]
+
+\subsection{位移、速度、加速度}
+
+\[
+x=A\cos(\omega t+\varphi),\qquad
+v=-\omega A\sin(\omega t+\varphi),\qquad
+a=-\omega^2x,
+\]
+\[
+\omega=2\pi f=\frac{2\pi}{T}.
+\]
+\(A\) 为振幅，\(\omega\) 为角频率，\(\varphi\) 为初相位。相位决定运动状态；振幅和初相由初始条件决定，固有频率由系统参数决定。
+
+\subsection{初始条件求振幅与初相}
+
+\[
+x_0=A\cos\varphi,\qquad v_0=-\omega A\sin\varphi,
+\]
+\[
+A=\sqrt{x_0^2+\left(\frac{v_0}{\omega}\right)^2}.
+\]
+先求 \(A\)，再用 \(\cos\varphi=x_0/A\) 和 \(\sin\varphi=-v_0/(\omega A)\) 联合确定象限。仅用反余弦会留下两个候选值，必须用初速度方向选定。
+
+\subsection{常见系统与能量}
+
+\[
+\omega_{\mathrm{spring}}=\sqrt{\frac km},\qquad
+T=2\pi\sqrt{\frac mk};
+\qquad
+\omega_{\mathrm{pendulum}}=\sqrt{\frac gl},\qquad
+T=2\pi\sqrt{\frac lg}.
+\]
+单摆公式使用小角度近似 \(\sin\theta\approx\theta\)。
+
+\[
+E_k=\frac12m\omega^2(A^2-x^2),\qquad
+E_p=\frac12m\omega^2x^2,
+\]
+\[
+E=\frac12kA^2=\frac12m\omega^2A^2.
+\]
+平衡位置速度、动能最大；端点速度为零、势能最大。理想简谐运动总机械能守恒。
+
+\subsection{振动合成、拍与李萨如图}
+
+同方向同频振动合成后仍为同频简谐运动，合振幅为
+\[
+A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\delta},\qquad
+\delta=\varphi_2-\varphi_1.
+\]
+同相振幅最大 \(A_1+A_2\)；反相振幅最小 \(|A_1-A_2|\)。频率接近时出现拍，拍频为
+\[
+f_{\mathrm{beat}}=|f_1-f_2|.
+\]
+相互垂直同频振动一般形成椭圆；频率比为有理数时可形成稳定闭合李萨如图。
+
+\subsection{阻尼、受迫振动与共振}
+
+阻尼与受迫振动的运动方程可写为
+\[
+m\ddot x+r\dot x+kx=F_0\cos(\omega t).
+\]
+阻尼振动振幅随时间衰减；受迫振动稳态频率等于驱动力频率；驱动力频率接近系统固有频率时出现共振，阻尼越小共振峰越尖锐。
+
+\begin{notebox}{重要辨析}
+固有频率由系统自身决定；受迫振动稳态频率由外驱力决定。存在阻尼时，振幅最大对应频率不一定严格等于无阻尼固有频率。
+\end{notebox}
+
+\begin{errorbox}{本章易错点}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item 相位不是位移；相位决定位移与速度的组合状态。
+  \item 求初相必须结合初速度方向判断象限。
+  \item 端点速度为零、加速度最大；平衡位置加速度为零、速度最大。
+  \item 受迫振动稳态频率跟随驱动力，而非始终保持固有频率。
+  \item 拍频是频率差的绝对值。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 第 12 章 =================
+\chap{波动学基础}
+
+\subsection{振动与波动}
+
+振动是介质质点在平衡位置附近的局部往复运动；波动是振动状态在空间中的传播。波传播能量和振动状态，不是介质整体随波前进。机械波需要波源与弹性介质。
+
+横波：质点振动方向垂直传播方向；纵波：质点振动方向平行传播方向。空气声波是纵波。
+
+\subsection{波长、周期、频率、波速}
+
+\[
+u=\lambda f=\frac{\lambda}{T}.
+\]
+波长是相邻同相位点间距；波速是相位或波形传播速度，主要由介质性质决定；频率由波源决定。
+
+\subsection{平面简谐波函数}
+
+\[
+\boxed{y(x,t)=A\cos(\omega t-kx+\varphi_0)},\qquad
+k=\frac{2\pi}{\lambda},\quad \omega=2\pi f.
+\]
+上式沿 \(+x\) 方向传播；沿 \(-x\) 方向传播时空间项为 \(+kx\)。固定相位观察波峰位置随时间的移动，是判断传播方向最可靠的方法。
+
+固定 \(x\)，波函数变为该质点的振动方程；固定 \(t\)，波函数变为该时刻的空间波形。同一时刻两点的空间相位差、同一点不同时刻的时间相位差分别为
+\[
+\Delta\varphi_{\mathrm{space}}=k\Delta x,\qquad
+\Delta\varphi_{\mathrm{time}}=\omega\Delta t.
+\]
+沿同相位点追踪时，\(\Delta x=u\Delta t\)。
+
+\subsection{波动方程与波速}
+
+平面波满足
+\[
+\frac{\partial^2y}{\partial x^2}=\frac{1}{u^2}\frac{\partial^2y}{\partial t^2}.
+\]
+拉紧弦线横波的波速由张力 \(F_T\) 和线密度 \(\mu\) 决定：
+\[
+u=\sqrt{\frac{F_T}{\mu}}.
+\]
+固体波速与弹性模量和密度有关；液体、气体内部主要传播纵波。
+
+\subsection{波的能量、干涉与驻波}
+
+波传播是能量传播。强度是单位时间通过垂直传播方向单位面积的平均能量：
+\[
+I=\frac PS.
+\]
+对简谐波，在无吸收的均匀介质中，平均能量密度与强度为
+\[
+\bar w=\frac12\rho\omega^2A^2,\qquad
+I=\bar wu=\frac12\rho u\omega^2A^2.
+\]
+其中 \(\rho\) 为介质质量体密度；对弦线横波，将 \(\rho\) 换为线密度 \(\mu\)，相应能量按单位长度计。
+
+两列相干波相遇时，任一点合位移为各列波位移的代数和。稳定干涉要求频率相同、相位差稳定。当两波源无额外初相差时，
+\[
+\Delta=m\lambda\quad(\text{明纹}),\qquad
+\Delta=\left(m+\frac12\right)\lambda\quad(\text{暗纹}),
+\quad m\in\mathbb{Z}.
+\]
+若两波源初相不同，必须把附加相位差计入，不能只比较几何路程差。
+
+驻波由两列频率相同、振幅相近、反向传播的波叠加形成：
+\[
+y=2A\cos(kx)\cos(\omega t).
+\]
+波节处振幅恒为零；波腹处振幅最大；相邻波节距离 \(\lambda/2\)；波节到最近波腹距离 \(\lambda/4\)。驻波不发生净能量沿传播方向输运。
+
+\begin{errorbox}{本章易错点}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item 波速是相位传播速度，不是介质质点的振动速度。
+  \item 波形向右传播，不代表介质质点都向右运动。
+  \item 波函数空间项正负号必须结合坐标和传播方向判断。
+  \item 空间相位差与时间相位差公式必须用于同一列简谐波。
+  \item 驻波波节不动，但波节之间的质点仍然振动。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 第 13 章 =================
+\chap{光学}
+
+\subsection{几何光学、折射率与光程}
+
+几何光学适用于波长远小于系统尺度、衍射可忽略的近似。均匀各向同性介质中光沿直线传播；反射角等于入射角；折射遵循斯涅尔定律：
+\[
+n_1\sin i=n_2\sin r.
+\]
+
+折射率本质上是给定频率下介质中光相速度相对真空光速的比值。折射率越大，光在其中传播越慢。普通色散介质可见光范围内通常紫光折射率大于红光。光跨界面时频率不变，速度和波长改变。
+\[
+\boxed{n=\frac cv}.
+\]
+
+均匀介质中光程 \(L_{\rm opt}=ns\)。费马原理：实际光路使传播时间（静态介质中等价于光程）取驻值，未必处处是严格最小值。
+\[
+\Lopt=\int n\,\dd s.
+\]
+
+\subsection{全反射}
+
+\[
+\sin i_c=\frac{n_2}{n_1},\qquad n_1>n_2.
+\]
+全反射条件：光从光密介质射向光疏介质，且入射角大于临界角。光纤、内窥镜利用全反射导光。
+
+\subsection{球面折射、球面反射与薄透镜}
+
+球面折射部分采用有向距离约定：自折射面顶点量起，向右为正、向左为负；实物在左时 \(s<0\)，实像在右时 \(s'>0\)，曲率中心在右时 \(r>0\)。球面折射公式为
+\[
+\frac{n_2}{s'}-\frac{n_1}{s}=\frac{n_2-n_1}{r}.
+\]
+\(s\)、\(s'\)、\(r\) 均为有向距离，必须严格按这套正方向定义，不可把无符号几何长度直接代入。平面界面是 \(r\to\infty\) 的特例。
+
+薄透镜部分采用常见的高斯实物实像约定，\(s,s'>0\) 分别表示实物、实像距离：
+\[
+\boxed{\frac1s+\frac1{s'}=\frac1f},\qquad
+\beta=\frac{y'}{y}=-\frac{s'}s.
+\]
+凸透镜 \(f>0\)、凹透镜 \(f<0\)（本段约定）。若改用笛卡尔有向距离，公式会呈现等价但不同的符号形式；先画图、定正方向，再统一代数。
+
+球面反射可看作球面折射的特殊情形。球面镜焦距大小为曲率半径的一半，
+\[
+|f|=\frac R2,
+\]
+焦距正负由曲率中心和传播方向的符号约定决定。
+
+\begin{notebox}{符号约定}
+球面折射与薄透镜使用不同的符号系统。同一道题中必须把一种约定用到底，不能把有向距离与无符号几何长度混用；考试时以课堂约定为准。
+\end{notebox}
+
+\subsection{照相机、显微镜与望远镜}
+
+照相机：凸透镜把物体成倒立实像在感光面上。光圈控制通光孔径，影响进光量、景深和衍射模糊；快门控制曝光时间。光圈数
+\[
+N=\frac fD,
+\]
+\(N\) 越大，孔径越小、进光量越少。
+
+显微镜：短焦距物镜先把近处微小物体成放大的倒立实像；目镜再把中间像当作放大镜，形成放大的虚像。总放大率近似为物镜横向放大率与目镜角放大率的乘积：
+\[
+\Mmic\approx|\beta_{\mathrm{obj}}|\frac{D}{f_{\mathrm{eye}}}.
+\]
+\(D\) 为明视距离，通常取 \(25\,\mathrm{cm}\)。
+
+望远镜：物镜接收远处物体的近似平行光并在焦平面成像，目镜放大视角：
+\[
+\Mtel=-\frac{f_{\mathrm{obj}}}{f_{\mathrm{eye}}}.
+\]
+显微镜主要放大近处微小物体；望远镜主要增大远处物体的视角。
+
+\subsection{光的干涉}
+
+干涉是相干波叠加造成空间强度重新分布。电场振幅先相加，光强与合电场振幅平方成正比。稳定干涉要求频率相同、相位差稳定、偏振方向有可叠加分量。
+
+以 \(\Delta\) 表示两束光的光程差，则
+\[
+\Delta\varphi=\frac{2\pi}{\lambda}\Delta,
+\]
+\[
+\Delta=m\lambda\quad(\text{明纹}),\qquad
+\Delta=\left(m+\frac12\right)\lambda\quad(\text{暗纹}),
+\quad m\in\mathbb{Z}.
+\]
+若反射时发生 \(\pi\) 相位突变，或两束光初相不同，必须把附加相位差计入；不能机械套用整数倍明、半整数倍暗。
+
+\subsection{薄膜干涉：等倾与等厚}
+
+薄膜上下表面反射光的几何光程差近似为
+\[
+\Delta_{\mathrm{geom}}=2ne\cos r,
+\]
+其中 \(e\) 为膜厚，\(n\) 为膜折射率，\(r\) 为膜内折射角。实际判断明暗时，还需在 \(2ne\cos r\) 的基础上计入两反射光的附加光程差（通常为 \(0\) 或 \(\lambda/2\)），再套用干涉条件。
+
+等倾干涉：膜厚固定，条纹级次主要由入射角/折射角决定，常见同心圆环。等厚干涉：入射角近似固定，条纹级次主要由膜厚决定，常见于劈尖和牛顿环。
+
+\begin{notebox}{速记}
+等倾——厚度不变、角度在变；等厚——角度近似不变、厚度在变。增透膜使反射光相消；增反膜使反射光相长。
+\end{notebox}
+
+\subsection{单缝衍射}
+
+惠更斯—菲涅耳原理：波前各面元可视为次级波源，观察点的场是所有次级波相干叠加的结果。衍射是有限孔径/障碍物造成的波动传播与叠加现象。
+
+单缝两边缘光线的光程差为
+\[
+\Delta=a\sin\varphi.
+\]
+暗纹条件为
+\[
+\boxed{a\sin\varphi=k\lambda},\qquad k=\pm1,\pm2,\dots
+\]
+中央明纹位于 \(\varphi=0\)，两侧第一级暗纹界定中央明纹。透镜焦平面小角近似下中央明纹宽度为
+\[
+w_0\approx\frac{2f\lambda}{a}.
+\]
+缝宽越小，中央明纹越宽；波长越长，衍射越显著。
+
+\subsection{光栅衍射与缺级}
+
+光栅由大量等宽等间距狭缝组成。光栅常数 \(d=a+b\)，\(a\) 为透光缝宽，\(b\) 为不透光间隔，\(d\) 是相邻狭缝中心距。光栅图样是单缝衍射包络与多缝干涉的总效果。
+
+光栅方程决定主极大方向：
+\[
+\boxed{d\sin\varphi=k\lambda},\qquad k=0,\pm1,\pm2,\dots
+\]
+单缝暗纹条件决定零光强方向：
+\[
+a\sin\varphi=k'\lambda,\qquad k'=\pm1,\pm2,\dots
+\]
+缺级就是光栅主极大恰好落在单缝暗纹方向。因而缺级满足
+\[
+\frac da=\frac{k}{k'}.
+\]
+若第 \(q\) 级光栅主极大与第一级单缝暗纹重合，则 \(d/a=q\)，即 \(d=qa\)；又因 \(d=a+b\)，故 \(b=(q-1)a\)。若题目要求最窄缝宽，才取 \(k'=1\)；一般缺级必须保留 \(k'\)。
+
+中央单缝衍射明纹内部，光栅主极大需满足
+\[
+|k|<\frac da.
+\]
+例如 \(d/a=5\) 时，允许 \(k=-4,\dots,0,\dots,4\)，共 9 条；\(\pm5\) 正好落在单缝第一级暗纹处，不能计入。
+
+全部可达级次还受 \(|\sin\varphi|\le1\) 限制，即
+\[
+|k|\le\frac d\lambda.
+\]
+若 \(\sin\varphi=\pm1\) 为掠射边界，通常不作为屏幕上的可观察谱线。
+
+\subsection{圆孔衍射与分辨本领}
+
+圆孔远场形成艾里斑。瑞利判据：一个点像中央极大恰与另一个点像第一暗环重合时，两点刚好可分辨。最小分辨角为
+\[
+\theta_{\min}\approx1.22\frac{\lambda}{D}.
+\]
+增大孔径 \(D\)、减小波长 \(\lambda\) 可提高分辨能力。
+
+\subsection{偏振与双折射}
+
+\[
+\boxed{I=I_0\cos^2\theta}.
+\]
+马吕斯定律适用于线偏振光通过检偏器；\(\theta\) 为入射偏振方向与检偏器透振方向夹角。自然光通过理想偏振片后强度减半。偏振是横波特有性质。
+
+各向异性晶体中可出现 o 光和 e 光，二者折射率、速度和波面性质不同；o 光折射率与方向无关，e 光有效折射率随传播方向改变。
+
+\begin{errorbox}{光学易错点}
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=1pt]
+  \item 折射率大表示相速度小；光跨界面频率不变。
+  \item 光程差需考虑折射率与反射相位突变。
+  \item 等倾看角度，等厚看厚度。
+  \item 单缝暗纹用 \(a\sin\varphi=k\lambda\)；光栅主极大用 \(d\sin\varphi=k\lambda\)。
+  \item 缺级是主极大与单缝暗纹重合，不是光栅方程失效。
+  \item 中央明纹内部计数用严格不等式，边界暗纹不能算谱线。
+  \item 第 \(q\) 级缺级不必然意味着 \(d=qa\)；只有与第一级单缝暗纹重合时才如此。
+  \item 显微镜放大近处物体，望远镜增大远处物体视角。
+  \item 透镜符号规则必须整套使用，不能把有向距离和几何长度混用。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 第 14 章 =================
+\chap{量子物理}
+
+\subsection{黑体辐射与普朗克量子假设}
+
+黑体是能吸收全部入射辐射的理想模型。黑体辐射谱只由温度决定。经典理论在高频端出现紫外灾难；普朗克提出能量交换量子化：振子能量与能量子分别为
+\[
+E_n=nh\nu,\qquad \epsilon=h\nu,
+\]
+\[
+M=\sigma T^4,\qquad \lambda_{\max}T=b.
+\]
+斯忒藩—玻尔兹曼定律：总辐出度 \(M\) 与 \(T^4\) 成正比；维恩位移定律：温度越高，谱峰波长越短。
+
+\subsection{光电效应与光子}
+
+实验规律：存在截止频率；光电子最大初动能由频率决定；饱和光电流主要由光强决定；光电发射几乎无时间延迟。
+
+\[
+\boxed{h\nu=A+E_{k,\max}=A+eU_s}.
+\]
+其中 \(A\) 为逸出功，\(U_s\) 为遏止电压。截止频率与截止波长为
+\[
+\nu_0=\frac Ah,\qquad \lambda_0=\frac{hc}{A}.
+\]
+光子的能量与动量为
+\[
+E_\gamma=h\nu=\frac{hc}{\lambda},\qquad
+p_\gamma=\frac h\lambda.
+\]
+
+光强增大（频率高于红限且频率不变）主要增加光子数和光电流；频率提高才会提高单个光子能量和光电子最大初动能。
+
+\subsection{康普顿效应}
+
+X 射线光子与近似自由电子碰撞，把部分能量和动量传给电子，散射光子波长增加。散射角越大，波长改变量越大；\(\theta=0\) 时为零，\(\theta=\pi\) 时最大。
+\[
+\boxed{\Delta\lambda=\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)}.
+\]
+
+\subsection{氢原子光谱与玻尔理论}
+
+玻尔理论：定态假设；电子跃迁时吸收或发射光子；轨道角动量量子化。
+\[
+m_evr=n\hbar,\qquad r_n=n^2a_0,
+\]
+\[
+E_n=-\frac{13.6\,\mathrm{eV}}{n^2},\qquad
+h\nu=|E_i-E_f|.
+\]
+
+电子从高能级到低能级发射光子，反向跃迁吸收光子。能级负值表示束缚态，零能量通常取为电离极限。赖曼系终态 \(n_f=1\)（紫外）；巴耳末系 \(n_f=2\)（主要可见）；帕邢系 \(n_f=3\)（红外）。
+
+里德伯公式为
+\[
+\frac1\lambda=R_H\left(\frac1{n_f^2}-\frac1{n_i^2}\right),\qquad n_i>n_f.
+\]
+
+\subsection{德布罗意波与不确定关系}
+
+实物粒子具有波粒二象性。宏观物体动量大，德布罗意波长极小；电子等微观粒子可表现出衍射。不确定关系不是仪器精度不足，而是量子态对共轭物理量的内禀限制。
+\[
+\boxed{\lambda=\frac hp},\qquad
+\boxed{\Delta x\,\Delta p_x\ge\frac{\hbar}{2}}.
+\]
+
+\begin{errorbox}{本章易错点}
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=1pt]
+  \item 光电效应中光强控制光子数/光电流，频率控制单光子能量和最大初动能。
+  \item 截止频率以下，单纯增大光强不能产生光电效应。
+  \item 康普顿波长变化由散射角决定。
+  \item 氢原子能级为负值；电离需要输入能量使能量升至零。
+  \item 发射对应高能级到低能级；吸收对应低能级到高能级。
+  \item 德布罗意波长用粒子动量 \(\lambda=h/p\)。
+\end{enumerate}
+\end{errorbox}
+
+% ================= 附录 =================
+\clearpage
+\appendix
+\ctexset{section/name={附录,}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+
+\chap{考前公式总表}
+
+下表汇总最常用的核心结论；符号约定与适用条件以各章正文为准。
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}p{2.1cm}>{\raggedright\arraybackslash}p{8.1cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\textbf{主题} & \textbf{核心公式} & \textbf{条件/提醒} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{主题} & \textbf{核心公式} & \textbf{条件/提醒} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+理想气体 & \(pV=\nu RT=Nk_BT\) & \(T\) 用 \(\mathrm{K}\)，\(n=N/V\) \\
+第一定律 & \(\Delta U=Q-W\) & \(W\) 为系统对外做功 \\
+等温功 & \(W=\nu RT\ln(V_2/V_1)\) & 理想气体、准静态 \\
+可逆绝热 & \(pV^\gamma=C\)，\(TV^{\gamma-1}=C\) & 可逆准静态绝热 \\
+熵变 & \(\Delta S=\int_1^2\delta Q_{\mathrm{rev}}/T\) & 不可逆可另选可逆路径 \\
+统计速率 & \(\vp=\sqrt{2RT/M}\)，\(\vavg=\sqrt{8RT/(\pi M)}\)，\newline \(\vrms=\sqrt{3RT/M}\) & \(\vp<\vavg<\vrms\) \\
+简谐运动 & \(x=A\cos(\omega t+\varphi)\)，\(a=-\omega^2x\) & 初相由初始条件决定 \\
+弹簧/单摆 & \(T=2\pi\sqrt{m/k}\)；\(T=2\pi\sqrt{l/g}\) & 单摆小角度 \\
+波速 & \(u=\lambda f\) & 由介质决定 \\
+干涉条件 & \(\Delta=m\lambda\)（明）；\newline \(\Delta=(m+\frac12)\lambda\)（暗） & 无额外初相差 \\
+折射定律 & \(n_1\sin i=n_2\sin r\) & 角度相对法线 \\
+折射率 & \(n=c/v\) & 给定频率 \\
+薄透镜 & \(1/s+1/s'=1/f\) & 配套符号约定 \\
+单缝暗纹 & \(a\sin\varphi=k\lambda\) & \(k=\pm1,\pm2,\dots\) \\
+光栅主极大 & \(d\sin\varphi=k\lambda\) & \(k\) 为整数 \\
+缺级 & \(d/a=k/k'\) & 主极大与单缝暗纹重合 \\
+圆孔分辨角 & \(\theta_{\min}\approx1.22\,\lambda/D\) & 瑞利判据 \\
+马吕斯定律 & \(I=I_0\cos^2\theta\) & 线偏振入射 \\
+黑体辐射 & \(M=\sigma T^4\)；\(\lambda_{\max}T=b\) & 黑体、平衡辐射 \\
+光电效应 & \(h\nu=A+E_{k,\max}=A+eU_s\) & 频率决定 \(E_{k,\max}\) \\
+康普顿 & \(\Delta\lambda=(h/m_ec)(1-\cos\theta)\) & 自由电子近似 \\
+玻尔能级 & \(E_n=-13.6\,\mathrm{eV}/n^2\)；\newline \(h\nu=|E_i-E_f|\) & 氢原子、定态跃迁 \\
+德布罗意 & \(\lambda=h/p\) & 实物粒子 \\
+不确定关系 & \(\Delta x\,\Delta p_x\ge\hbar/2\) & 量子态内禀限制 \\
+\end{longtable}
+\endgroup
+
+\clearpage
+
+\chap{高频易错点总清单}
+
+\begin{enumerate}[leftmargin=2.4em,itemsep=4.5pt,topsep=4pt,label=\textbf{\arabic*.}]
+  \item 所有温度代入气体微观公式时用 \(\mathrm{K}\)；温差 \(\Delta T\) 的数值与摄氏温差相同。
+  \item 状态量与过程量严格区分；\(Q\)、\(W\) 不能只由初末态确定。
+  \item 绝热只说明 \(Q=0\)；只有可逆准静态绝热才可用 \(pV^\gamma=\mathrm{const}\)。
+  \item 概率密度的纵坐标不是概率，曲线面积才是概率。
+  \item 波速、质点振动速度、能量传播速度不是同一个概念。
+  \item 驻波波节不动，但波节之间的质点仍振动。
+  \item 折射时频率不变；速度与波长改变。
+  \item 薄膜干涉先处理光程差，再处理反射相位跃变。
+  \item 单缝衍射与光栅干涉分别由 \(a\)、\(d\) 控制。
+  \item 中央明纹内部数谱线时，边界暗纹不计。
+  \item 第 \(q\) 级缺级只有在与第一级单缝暗纹重合时才推出 \(d=qa\)。
+  \item 显微镜和望远镜的放大对象不同。
+  \item 光电效应中光强和频率作用不同。
+  \item 氢原子发射光子时能量降低。
+\end{enumerate}
+
+\chap{综合解题流程}
+
+各板块的通用解题顺序如下表。
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}{@{}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{板块} & \textbf{流程} \\
+\midrule
+\textbf{热学} & 明确系统 \(\to\) 写初末态状态方程 \(\to\) 判断过程 \(\to\) 求 \(\Delta U\) \(\to\) 按功号约定求 \(W\) \(\to\) 用第一定律求 \(Q\) \(\to\) 熵变另用状态函数方法。\\
+\textbf{振动与波动} & 确定平衡位置和坐标正向 \(\to\) 写一般表达式 \(\to\) 用初始位移、速度求 \(A,\varphi\) \(\to\) 由波形移动判断传播方向 \(\to\) 检查相位空间项 \(\to\) 区分质点运动和波形传播。\\
+\textbf{光学} & 画光路图并标法线 \(\to\) 统一角度和距离正方向 \(\to\) 判断实物/虚物、实像/虚像 \(\to\) 干涉先求总相位差 \(\to\) 衍射辨别单缝/光栅 \(\to\) 缺级联立两条件 \(\to\) \mbox{检查~\(|\sin\theta|\le1\)}。\\
+\textbf{量子物理} & 辨认实验现象 \(\to\) 选择能量或动量关系 \(\to\) 统一单位 \(\to\) 光电效应先判红限 \(\to\) 氢原子先列能级再列跃迁 \(\to\) 康普顿先标散射角。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\clearpage
+\chap{重要常数与单位}
+
+本册使用的主要常数与单位如下表。
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}p{1.5cm}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{符号} & \textbf{名称} & \textbf{数值} \\
+\midrule
+\(c\) & 真空光速 & \(2.998\times10^8\,\mathrm{m\,s^{-1}}\) \\
+\(h\) & 普朗克常量 & \(6.626\times10^{-34}\,\mathrm{J\,s}\) \\
+\(\hbar\) & 约化普朗克常量 & \(1.055\times10^{-34}\,\mathrm{J\,s}\) \\
+\(k_B\) & 玻尔兹曼常量 & \(1.381\times10^{-23}\,\mathrm{J\,K^{-1}}\) \\
+\(R\) & 摩尔气体常量 & \(8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) \\
+\(N_A\) & 阿伏伽德罗常量 & \(6.022\times10^{23}\,\mathrm{mol^{-1}}\) \\
+\(m_e\) & 电子质量 & \(9.109\times10^{-31}\,\mathrm{kg}\) \\
+\(e\) & 元电荷 & \(1.602\times10^{-19}\,\mathrm{C}\) \\
+\(g\) & 重力加速度 & \(9.80\,\mathrm{m\,s^{-2}}\) \\
+\(\sigma\) & 斯忒藩—玻尔兹曼常量 & \(5.670\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}\) \\
+\(b\) & 维恩位移常量 & \(2.898\times10^{-3}\,\mathrm{m\,K}\) \\
+\(a_0\) & 玻尔半径 & \(5.292\times10^{-11}\,\mathrm{m}\) \\
+\(R_H\) & 里德伯常量 & \(1.097\times10^7\,\mathrm{m^{-1}}\) \\
+\(\mathrm{atm}\) & 标准大气压 & \(1.01325\times10^5\,\mathrm{Pa}\) \\
+\(\mathrm{eV}\) & 电子伏特 & \(1.602\times10^{-19}\,\mathrm{J}\) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+长度单位：
+\[
+1\,\mathrm{nm}=10^{-9}\,\mathrm{m},\quad
+1\,\mu\mathrm{m}=10^{-6}\,\mathrm{m},\quad
+1\,\mathrm{mm}=10^{-3}\,\mathrm{m},\quad
+1\,\mathring{\mathrm{A}}=10^{-10}\,\mathrm{m}.
+\]
+代入前统一单位；有效数字取常用近似值，计算时以题目给定值为准。
+
+\end{document}
